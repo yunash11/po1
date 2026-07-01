@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>징계봇 — 천안서북경찰서 청문감사인권계</title>
+<style>
+:root{--navy:#1a3a6b;--navy2:#2a4f8f;--gold:#e8b800;--red:#c0392b;--green:#27ae60;
+--bg:#f0f2f5;--white:#fff;--g1:#f7f8fa;--g2:#eef0f3;--g3:#d0d4dc;
+--tx:#1a1d23;--tx2:#4a5060;--tx3:#8a909d;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:"Malgun Gothic","맑은 고딕",sans-serif;background:var(--bg);}
+#wrap{max-width:480px;margin:0 auto;height:100vh;display:flex;flex-direction:column;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.1);}
+#hd{background:var(--navy);padding:14px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.hav{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.hav img,.bav img{width:100%;height:100%;object-fit:cover;}
+.hn{font-size:16px;font-weight:700;color:#fff;}.hs{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+#msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:16px;background:var(--bg);min-height:0;overflow-anchor:none;}
+#msgs::-webkit-scrollbar{width:4px;}#msgs::-webkit-scrollbar-thumb{background:var(--g3);border-radius:4px;}
+#msgs>*{overflow-anchor:none;}
+.mr{display:flex;gap:8px;align-items:flex-end;}.mr.u{flex-direction:row-reverse;}
+.bav{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.bub{max-width:80%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.6;word-break:keep-all;background:var(--white);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.mr.u .bub{background:var(--gold);color:#1a1200;border-radius:16px 16px 4px 16px;}
+.mr.b .bub{border-radius:4px 16px 16px 16px;}
+.ts{font-size:10px;color:var(--tx3);margin-top:6px;text-align:right;}
+.mr.u .bub .ts{color:rgba(26,18,0,.45);}
+.rc{margin-top:10px;border-top:1px solid var(--g2);padding-top:10px;}.rs{margin-bottom:10px;}
+.rl{font-size:10px;font-weight:700;color:var(--navy);letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.rl::before{content:"";display:inline-block;width:3px;height:10px;background:var(--navy);border-radius:2px;}
+.gr{display:flex;flex-direction:column;gap:5px;}.gi{display:flex;align-items:center;gap:8px;}
+.gl{font-size:12px;min-width:36px;color:var(--tx2);font-weight:600;}
+.gb{flex:1;height:9px;background:var(--g2);border-radius:5px;overflow:hidden;}
+.gf{height:100%;border-radius:5px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+.gf.h{background:linear-gradient(90deg,#a93226,#e74c3c);}
+.gf.m{background:linear-gradient(90deg,#c47a1e,#f39c12);}
+.gf.l{background:linear-gradient(90deg,#1e8449,#27ae60);}
+.gp{font-size:12px;font-weight:700;min-width:34px;text-align:right;color:var(--tx);}
+.cb{background:var(--g1);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.55;color:var(--tx2);margin-bottom:5px;border-left:3px solid var(--navy2);}
+.cb b{color:var(--navy);font-weight:700;}
+.lb{background:#fff8f0;border:1px solid #fdd;border-radius:8px;padding:10px 12px;}
+.la{font-size:17px;font-weight:700;color:var(--red);margin-bottom:4px;}
+.lrow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed #fde8c0;}
+.lrow:last-child{border-bottom:none;}
+.llabel{color:var(--tx2);}.lval{font-weight:700;color:#8b3030;}.lval.z{color:var(--green);font-weight:400;}
+.lnote{font-size:11px;color:#aaa;margin-top:8px;line-height:1.5;}
+.sub-wrap{display:flex;flex-direction:column;gap:5px;margin-top:6px;}
+.sub-btn,.rank-btn{padding:7px 10px;border-radius:8px;border:1px solid var(--g3);background:var(--white);font-size:12.5px;cursor:pointer;text-align:left;color:var(--tx2);font-family:inherit;}
+.sub-btn:hover,.rank-btn:hover{border-color:var(--navy);color:var(--navy);background:#f0f4fa;}
+.rank-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.rank-btn{border-radius:20px;padding:6px 13px;text-align:center;}
+.qbs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;background:var(--white);border-top:1px solid var(--g2);flex-shrink:0;}
+.qb{font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid var(--g3);background:var(--g1);color:var(--tx2);cursor:pointer;font-family:inherit;}
+.qb:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+#ia{display:flex;align-items:center;gap:9px;padding:10px 14px 14px;background:var(--white);border-top:1px solid var(--g2);flex-shrink:0;}
+#inp{flex:1;padding:10px 15px;border-radius:24px;border:1.5px solid var(--g3);background:var(--g1);font-size:14px;color:var(--tx);outline:none;font-family:inherit;}
+#inp:focus{border-color:var(--navy);background:var(--white);}
+#sb{width:42px;height:42px;border-radius:50%;background:var(--navy);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+#sb svg{width:18px;height:18px;fill:#fff;}
+.typing{display:flex;align-items:center;gap:5px;padding:12px 14px;}
+.typing span{width:8px;height:8px;border-radius:50%;background:var(--g3);animation:bl 1.3s infinite;}
+.typing span:nth-child(2){animation-delay:.18s;}.typing span:nth-child(3){animation-delay:.36s;}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+.dd{text-align:center;font-size:11px;color:var(--tx3);position:relative;margin:4px 0;}
+.dd::before,.dd::after{content:"";position:absolute;top:50%;width:40%;height:1px;background:var(--g3);}
+.dd::before{left:0;}.dd::after{right:0;}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hd">
+    <div class="hav"><img id="av" src="data:image/png;base64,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" alt="경찰마크"></div>
+    <div style="flex:1"><div class="hn">징계봇</div><div class="hs">천안서북경찰서 · 징계처분 + 금전손해 통합 분석</div></div>
+  </div>
+  <div id="msgs">
+    <div class="dd">오늘</div>
+    <div class="mr b">
+      <div class="bav"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAN9ElEQVR4nO2du44VSRKGf0br9wO0DR7O2C0hXgMPCXwsvNUK4WHhgzTevAZCanud8cDuB+gnYI3ebLKz8xJ5v8T/WaPhnKqs6vxORGRmZQGEkCBPZjdAE1/eX/xqday3n275txsAb3JDWgpQCwVqA29iISvJIIXS5MMbJmRHIVJQmDS8QRFaS/Hi6rLZsb5f3zQ7FkBZQvCmONRKEZPg8umzmkM/4Obnj+C/1cpDWX7DG4FyKXwyxCT455//lpzGy/Pnfwb/zSdPqTTaZVF98bliuEL4ZIhJEOvUueSex5UmVxitoqi76BwpUkL4OmlLCUqRtKtGGE2yqLlQqRgxKdyOt4IMUmJtL5VFgyjHX2CJGCEpdhIiRei6bFkoysGCSMTQJkWIVrKcKMpxF1QqhjYpQvjug2ZRjrkQIC2HEcMXLTRLEcJ3b4wsKVFOkeSIi6AYfdEsytaNpxhj0SjKlo0G4nJQjL6UirKjJNs1WCIG8Lj4phjtce+ttJjfSZRtGgrkRQ2KMY6QKCdIskUjgbAcFGMdckXZQZLlG5gbNSjGfOy/w+7RZNmGAYwaO3NKNFmyUUCeHBRjXXKiyYqSLNcgaUrFqLEP9t9qt5RrmYYAjBqns2M0+WN2AwyU43yeP//zPpqYv2foGf5VdpFZwlKJHEypziEn5ZodSaYLEpODUeNs3JRrRUmmCuKTgymVLqR1ySxJptUglIMA8rpkVk0yRRDKQWxWlmS4IJSD+FhVkqF5XUoOjlQR6QjXqJpkmCASOSgGMZj+MFuSISkW5SC5mJRrdrrVXRBJzUFIjJmSTBvmZUFOUvgK99F0FSQUPSgHkeJKMjqKdBOEcpBWzJSkiyCxugOgHCQfWxJgXD0ypAbhiBVpgWRkqzXNBQlZTDlIC1xJXFpHkaaCpOoOQloyoh5pJgjrDjKKkfVItxqEdQfpyah6pIkgrDvIDEbUI9WCsO4gK9CrHmmeYrHuICOR1CM1VAnC1IqsQM9Uq2kEYWpFZhNKtUopFsS1kqkVmUkq1SqNIkVPZMUKc8rh5++/vjU93qvXL5se7xTsJxFbPIX4rxaNGrEmZleMGG/ete3QXz/fHZeihHlxdSl6r3uM7AjC6JHGjhatxXAxogCUxdAyilRHEBbmv+kVLWLY52JUecjl02d4gfQrqmNkRRBGDz8zxIhBUdpFkaoIwuhxJ8cqYhhMe75+/qZaEqA+ioiHeWPDZFqjx4py2Lx597L56NkuuMO+LtJh3+IIoj16VMtxcZX3+dvrotO8efdSfSSpiSKiCMLo8ZAqOS6u8uWwv1fwXa2RpEUUKZpJ1xw9iuSo6NzR42WgVRJD6RKUqrVY2qJHthwtpWhwfI2SpKJIiqQgsTVXJEJPMWaea3Ny12gVFena5j2yfnVndVZzXkExb65HS+Fuooi9W7yUqCCrvIp3BqHlIvbSjpWHeG1CbeYylTu+vL/4FZo4jM4m+tKrk6NH7hoq08EefHZ2umNFEG/7AmiQJTa7HhKkyWre3SldKmLPWK8WTXLbxDVdfoJFupbi3IxM1XRwMxm3BBdX1cKa+3HyiJe0WM8a5j05vaplFUm+fvi4XDRbhdSz6z6mvUBnBVZfSzWb06OIBK8gGtKrHnKsIFuPazpVEkmaJY4gJ6VXPSPH1w8fixcWVnF7fXfuDpwkSW6apS7F6p1W3dciIyW5ve4+knaSJDk8EkTz5OAj7EWGJfMbt9d9RSk9fuF1aZDE7f/JeZCTJgfF0SPUaS6uyjqk/Z0WE4k10vnOn7FM5QTspSep50TUpVhRJL+ogs9Eh3xLf/XN90o7ccNrOz2K2KiZSV9uSDfU0Qui1Ioz+afwIIKcWn+I5MhNfXqtueqR5jS+ttOjiO1BNMU6of7oIocGDpfEHu6NzfMdXYNQjkoOl0TC0YLM5uvnb93XZ62w/utk1BTpXmqjR6KgNsvFY89lSDp47HuvXid+xTtf4+ncC3JagZ5MrwamVq4oufi+N/RZjYgkp+67ZZ4yDKZYJxToQVh35HPgPZMU6qxBBtG6mD29OF4FCjKAXp2ZkvRHd5E+AEknjtVKqbplBUlOrUOAQwWZvazEdJZY55W2L7RNDxmDvhSrZbEZGf5sIUfO96KLI1txYKGeQp8gk6mNbDXpGMnnD0DfBnE9iXXSVmnfipLsuuwkNtT75f3Fr+MiSLT+mJgiHLNBhLI068gifRahX+/crT+l3ws9mMXnQ9pxXAQZhrD4TXXU2IJGyWJHkQiK11LVQkEmIq0XWHzPg4KU4PlFzu3Ewz/PKFIEBcklo6OV7BZfspG2+POUJBtdgizSQSQFeemzI91Z5B6OQpcgtXTqHKEI0GUkSlkHr0WfIOwg5Si8d/oEKeWkznHStXSGgkhIdKja2iA2D9INSiKCgqTo0JEkBXjJzHo2lCTJcYK8ei14FZpkj1vhPrixB4VK5i5KtgqqikCN7sWpD0wdJ0gWvj96xgbRdqfI7Rzd5jr+z6vXL5M/Fg+EDF238ijDxYqFHaDFL6b0xZ81qZWRxHcu/9OKZa/EPhUKUoDpTH//lZYktbLWftd66N8kbfFhP58hbYd7XGkbTkyvgEMFsX81e+Hr2KHn0CVtKWlrSo7ad6Xb59AaUY4UpCduZ5duqtBa2BFPLtrH0vqMyRPzHyc+dtt6dxNpJ+ndeUfJ4TuvLxXbOb0y/fvm549Hr2KLbj16AqIhXyE5v6A9nxmfJYc5vn3+3eWQcLQgwG9JajaOLkkvekgyUw63HRrkAJTUIKZ4zh2ZkX42RGwY1/7/tTKNlOPkXRR9qBDEIBmZuf+3//xbdtDEPIpkrqMm7Wr2Bi3lE4IhVAliSM495GxtI3jHuHRCMJem7z9R/qKcECoFMXg7WOm+T4kO1lqSLi8HoiSPCAry/foGL/B757ldh3qzaPG6MiD6NiagY0rVYlM3RZLEhngN94K8/XT75LTXsE1DKArQqAhXttvhCN5+un0CKE+xuiP4Nbajij0yJJ7kpBxdOX4eZDoFHZhyrIMaQVrOqmcj6MjZu6NPkkPTHAiQEOT79Q1ufv64L9RJBcIOLYoejBzVSAp0wBHEFCakE4mOzbRqDWwP1KRYgCDNGjG8WdPBR8gRuQfa0itAmSA70GvWnZSRFERdHbJAFPFKwujRDGn9AXgEOb0OEW8LpA2N1+zB7f9MsUL07jA5UaR39FC655UEsSAnpVlT50TIVOz0SoJXEDfMpPK0HVki1ZJEBkaPbvieQXc/ozrFWkKSCN2fFFQsh5QsQU5KswyrS9INhXLkpldARBANaZZhmiSSzbE/fBx+3hPlcJGkV4DyFMsma1f4HSOKsO0a5MghS5DTJw2zRrd2EaVwt/rTyJkctIkKcvqkoY/sIeDSqJLz+ZJjZ7bpZDlSxPp5UYp1chQBKuZJGr6YB3B2c2x8bPc8J8tRUpwbko/cus+qf7++wYury+wT7UbVDvE9U6/Gxz5dDhdpcW6oKtJPjiJA/balq6NBjtodeYo2bTBbAl0+fVZ84l0wHWj09v89z2eEP10Om9zi3CCKILEwdHoUMZwSTUzU0CBHKnpIBqGKt/3RFEUMdjQB+i0F6RE9NEYNQ2n0AKwX6EgIvWQHqM/1dsTehaTli3FayeG+Hk4Tdn8MvRxHcpyqjeM0RhEbu9PF3iAbw9eJpa9GiB3LbZ9WaqIHkBlBAEYRKdI9rlKdOGevLApxR6voATTYelR7FAnRqrOy05dTGz2AgnmQkH2nz66TPUjNmucun2qymvfkpfBkX1r0yyJBGEXIirSOHkBFBIk9UEVJyGjcAaKawtym6QNT5nkRQmbRojC3qRKEqRZZgR6plaH5I7dMtchIUqlVLdWC+OxkqkVGE0qtap+KbRJBmGqRGfRMrQzddjUxNlMS0gNXjl5zcc0ECaVaBkpCWiGpO1ptONI0grAeISPpVXfYNE+xWI+QnoyoO2yG7KzIeoS0YFTdYdNFENYjpDUj6w6bbhEkVY9QEiIl9QAU0G8X0K4pFiUhtcyUA5i4uzslISlcOWbQXZBYPcLhXyIhVpT33mB9SARJScIoQlwkI1Yj3j4w9PUG7o4oAO43wr58+uxeEu6Mohe7D8yWAxgsCJCWBOD2QVrx1Rwz5QAmFOmSmoQplz5WlAOYNIpFSYjNqnIAE4d5KQkB1pYDmFCDuPhqEoBbmmpAMgkIzH1X5nRBgLgkAEe4TkM6UgXMf5HsEoIAMkkARpPdkaZUwHw5gIk1iEvoZrAuOYfd5AAWiiCGUCQBmHLtSk5KBawjB7CgIAamXGewY9SwWa5BNjmSAIwmK+H+TXaUA1hcEECecgGMJquQEzWAdeUANhDEwGiyPqdEDZvlG2iTG00AijKCXDGAPeQANhMEkEkCUJQRhMQAzpAD2FAQQ040AShKS3z38qSoYbNdg21ikgAUpTWlYgB7ygFsLoiBovRFoxiGrRvvQlHaolkMwxEXYZOSBIgX84BuWXz3QVp8G06RAzhQEEOpKIA+WULXq1kMw3EX5CIRBdAnSyspgDPFMBx7YS4logBhWYC9hIm13d3Aj2L85vgLdJGKAsRlAR53OmANaSTtKpUC0CGGQc2F+siRBUgLA/g7p6GlPLnnqREC0CWFjcqLdskVxeAKA/ilMbR8EjImm2/P49KXzWgVw6D64n2UymLwSWOIyZNLbOPv2jcvaZfChjciQq0sLjF5cmn9+jFK4Yc3RUhrWVaAUqThDSpkR2EoRD68YQ1ZSRrK0AbexIG0FIgCjOF/PZ76RagSkakAAAAASUVORK5CYII=" alt=""></div>
+      <div class="bub">안녕하세요. <b>징계봇</b>입니다.<br><br>비위 유형을 입력하시면 징계처분 수위, 유사 사례, 예상 금전 손해를 분석해드립니다.<br><br><span style="font-size:12px;color:#6a7080">예) 음주운전 0.08% &middot; 갑질 &middot; 독직폭행 &middot; 금품수수<br>※ 2026년 봉급표 + 공무원연금법 기준</span><div class="ts" id="its"></div></div>
+    </div>
+  </div>
+  <div class="qbs">
+    <button class="qb" onclick="sq('음주운전')">음주운전</button>
+    <button class="qb" onclick="sq('갑질')">갑질</button>
+    <button class="qb" onclick="sq('성희롱')">성희롱</button>
+    <button class="qb" onclick="sq('독직폭행')">독직폭행</button>
+    <button class="qb" onclick="sq('폭행')">폭행</button>
+    <button class="qb" onclick="sq('금품수수')">금품수수</button>
+    <button class="qb" onclick="sq('개인정보무단조회')">개인정보조회</button>
+    <button class="qb" onclick="sq('마약')">마약</button>
+    <button class="qb" onclick="sq('도박')">도박</button>
+    <button class="qb" onclick="sq('성매매')">성매매</button>
+    <button class="qb" onclick="sq('근무지이탈')">근무태만</button>
+    <button class="qb" onclick="sq('정치')">정치적중립</button>
+  </div>
+  <div id="ia">
+    <input type="text" id="inp" placeholder="비위 유형을 입력하세요..." autocomplete="off"/>
+    <button id="sb" onclick="send()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+<script>
+
+var SAL = {
+  "순경":  {base:2472000, mo:2781000, ann:33372000, pen:742000},
+  "경장":  {base:2781000, mo:3142000, ann:37704000, pen:834000},
+  "경사":  {base:3193000, mo:3605000, ann:43260000, pen:958000},
+  "경위":  {base:3811000, mo:4326000, ann:51912000, pen:1143000},
+  "경감":  {base:4635000, mo:5253000, ann:63036000, pen:1391000},
+  "경정":  {base:5150000, mo:5871000, ann:70452000, pen:1545000},
+  "총경":  {base:5665000, mo:6386000, ann:76632000, pen:1700000}
+};
+var NR = {"순경":"경장","경장":"경사","경사":"경위","경위":"경감","경감":"경정","경정":"총경"};
+
+var DB = {
+  types: [
+    {id:"음주운전", kw:["음주운전","음주","술","혈중알코올","만취","음주측정","0.0"], subs:[
+      {l:"0.03~0.08% 미만 (1회)", p:[{n:"파면",v:0},{n:"해임",v:5},{n:"강등",v:20},{n:"정직",v:45},{n:"감봉",v:25},{n:"견책",v:5}], b:"징계령 세부시행규칙 별표2 (2024.11 개정)"},
+      {l:"0.08~0.2% 미만 (1회)",  p:[{n:"파면",v:5},{n:"해임",v:35},{n:"강등",v:35},{n:"정직",v:20},{n:"감봉",v:5},{n:"견책",v:0}], b:"징계령 세부시행규칙 별표2 (2024.11 개정)"},
+      {l:"0.2% 이상 (1회)",        p:[{n:"파면",v:30},{n:"해임",v:55},{n:"강등",v:10},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"징계령 세부시행규칙 별표2"},
+      {l:"2회 이상",               p:[{n:"파면",v:55},{n:"해임",v:40},{n:"강등",v:5},{n:"정직",v:0},{n:"감봉",v:0},{n:"견책",v:0}], b:"2024.11 개정 의무적 중징계"},
+      {l:"음주운전 중 인피사고",   p:[{n:"파면",v:65},{n:"해임",v:30},{n:"강등",v:5},{n:"정직",v:0},{n:"감봉",v:0},{n:"견책",v:0}], b:"징계령 세부시행규칙 별표2"},
+      {l:"음주측정 거부",          p:[{n:"파면",v:20},{n:"해임",v:55},{n:"강등",v:20},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"징계령 세부시행규칙 별표2"}
+    ]},
+    {id:"갑질", kw:["갑질","괴롭힘","폭언","모욕","따돌림","왕따","고립","욕설","막말","부당지시","인격모독","하대","갑"], subs:[
+      {l:"폭언·모욕 (1~2회)",       p:[{n:"파면",v:0},{n:"해임",v:0},{n:"강등",v:5},{n:"정직",v:20},{n:"감봉",v:45},{n:"견책",v:30}], b:"국가공무원법 제63조"},
+      {l:"폭언·모욕 반복·지속",     p:[{n:"파면",v:0},{n:"해임",v:5},{n:"강등",v:20},{n:"정직",v:45},{n:"감봉",v:25},{n:"견책",v:5}], b:"국가공무원법 제63조"},
+      {l:"부당업무 지시·차별",      p:[{n:"파면",v:0},{n:"해임",v:0},{n:"강등",v:10},{n:"정직",v:30},{n:"감봉",v:40},{n:"견책",v:20}], b:"국가공무원법 제63조"},
+      {l:"신체적 위협·물리력 행사", p:[{n:"파면",v:0},{n:"해임",v:15},{n:"강등",v:35},{n:"정직",v:35},{n:"감봉",v:15},{n:"견책",v:0}], b:"국가공무원법 제63조"},
+      {l:"집단 따돌림·고립화",      p:[{n:"파면",v:0},{n:"해임",v:5},{n:"강등",v:25},{n:"정직",v:40},{n:"감봉",v:25},{n:"견책",v:5}], b:"국가공무원법 제63조"}
+    ]},
+    {id:"성비위", kw:["성희롱","성추행","성폭행","성비위","성적수치심","불법촬영","몰카","강제추행"], subs:[
+      {l:"성희롱 (언어·시각적)", p:[{n:"파면",v:5},{n:"해임",v:20},{n:"강등",v:35},{n:"정직",v:30},{n:"감봉",v:10},{n:"견책",v:0}], b:"징계령 세부시행규칙 별표2 제5호"},
+      {l:"성추행 (신체접촉)",   p:[{n:"파면",v:30},{n:"해임",v:50},{n:"강등",v:15},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"징계령 세부시행규칙 별표2 제5호"},
+      {l:"성폭행",              p:[{n:"파면",v:90},{n:"해임",v:10},{n:"강등",v:0},{n:"정직",v:0},{n:"감봉",v:0},{n:"견책",v:0}], b:"필요적 파면·해임"},
+      {l:"불법촬영",            p:[{n:"파면",v:40},{n:"해임",v:45},{n:"강등",v:10},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"2024.11 개정 신설"}
+    ]},
+    {id:"독직폭행", kw:["독직폭행","가혹행위","피의자폭행","조사중폭행","고문","가혹","강압수사","불법체포","불법감금","피의자","피체포"], subs:[
+      {l:"피의자·피체포자 폭행 (경미)",  p:[{n:"파면",v:10},{n:"해임",v:40},{n:"강등",v:30},{n:"정직",v:15},{n:"감봉",v:5},{n:"견책",v:0}], b:"형법 제125조 독직폭행죄"},
+      {l:"피의자·피체포자 폭행 (중상해)",p:[{n:"파면",v:40},{n:"해임",v:45},{n:"강등",v:10},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"형법 제125조 독직폭행죄"},
+      {l:"조사 중 가혹행위·협박",        p:[{n:"파면",v:30},{n:"해임",v:50},{n:"강등",v:15},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"형법 제125조, 인권침해 중징계"},
+      {l:"불법체포·불법감금",            p:[{n:"파면",v:15},{n:"해임",v:40},{n:"강등",v:30},{n:"정직",v:15},{n:"감봉",v:0},{n:"견책",v:0}], b:"형법 제124조 불법체포·감금죄"}
+    ]},
+    {id:"폭행", kw:["폭행","폭력","때리","구타","주먹","발로","밀치","상해","동료폭행","싸움"], subs:[
+      {l:"동료 직원 폭행",              p:[{n:"파면",v:0},{n:"해임",v:10},{n:"강등",v:30},{n:"정직",v:40},{n:"감봉",v:20},{n:"견책",v:0}], b:"국가공무원법 제63조"},
+      {l:"근무 외 폭행 (사생활·싸움)", p:[{n:"파면",v:0},{n:"해임",v:5},{n:"강등",v:15},{n:"정직",v:35},{n:"감봉",v:35},{n:"견책",v:10}], b:"국가공무원법 제63조 품위유지의무"}
+    ]},
+    {id:"금품수수", kw:["금품","뇌물","수수","금전","향응","접대","청탁","부정청탁"], subs:[
+      {l:"소액 금품수수 (100만원 미만)", p:[{n:"파면",v:5},{n:"해임",v:25},{n:"강등",v:35},{n:"정직",v:25},{n:"감봉",v:10},{n:"견책",v:0}], b:"청탁금지법, 징계령 세부시행규칙 별표2"},
+      {l:"금품수수 (100만원 이상)",      p:[{n:"파면",v:40},{n:"해임",v:45},{n:"강등",v:10},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"청탁금지법, 징계령 세부시행규칙 별표2"},
+      {l:"향응·접대 수수",              p:[{n:"파면",v:0},{n:"해임",v:5},{n:"강등",v:20},{n:"정직",v:35},{n:"감봉",v:30},{n:"견책",v:10}], b:"청탁금지법"}
+    ]},
+    {id:"개인정보침해", kw:["개인정보","정보유출","무단조회","불법조회","개인정보유출","수사정보유출"], subs:[
+      {l:"개인정보 무단조회 (1회)",    p:[{n:"파면",v:0},{n:"해임",v:0},{n:"강등",v:5},{n:"정직",v:25},{n:"감봉",v:45},{n:"견책",v:25}], b:"개인정보보호법"},
+      {l:"개인정보 유출·제3자 제공", p:[{n:"파면",v:10},{n:"해임",v:35},{n:"강등",v:30},{n:"정직",v:20},{n:"감봉",v:5},{n:"견책",v:0}], b:"개인정보보호법 제71조"},
+      {l:"수사정보 유출",             p:[{n:"파면",v:30},{n:"해임",v:50},{n:"강등",v:15},{n:"정직",v:5},{n:"감봉",v:0},{n:"견책",v:0}], b:"형사소송법 제198조의2"}
+    ]},
+    {id:"마약", kw:["마약","대마","필로폰","약물","향정신성","마약류","마약투약"], subs:[
+      {l:"마약류 투약·소지", p:[{n:"파면",v:85},{n:"해임",v:15},{n:"강등",v:0},{n:"정직",v:0},{n:"감봉",v:0},{n:"견책",v:0}], b:"2024.11 개정 신설 필요적 중징계"}
+    ]},
+    {id:"도박", kw:["도박","불법도박","사행성","내기","배팅","카지노","사설토토","온라인도박"], subs:[
+      {l:"상습 도박 (온라인·사설)", p:[{n:"파면",v:5},{n:"해임",v:25},{n:"강등",v:35},{n:"정직",v:25},{n:"감봉",v:10},{n:"견책",v:0}], b:"국가공무원법 제63조, 형법 제246조"},
+      {l:"단순 도박 (1~2회)",      p:[{n:"파면",v:0},{n:"해임",v:0},{n:"강등",v:10},{n:"정직",v:25},{n:"감봉",v:40},{n:"견책",v:25}], b:"국가공무원법 제63조"},
+      {l:"도박 채무 관련 비위",    p:[{n:"파면",v:0},{n:"해임",v:10},{n:"강등",v:30},{n:"정직",v:35},{n:"감봉",v:20},{n:"견책",v:5}], b:"국가공무원법 제63조"}
+    ]},
+    {id:"성매매", kw:["성매매","성구매","성판매","윤락","매춘","성매수","원조교제"], subs:[
+      {l:"성매매 (성구매)",   p:[{n:"파면",v:20},{n:"해임",v:45},{n:"강등",v:25},{n:"정직",v:10},{n:"감봉",v:0},{n:"견책",v:0}], b:"성매매처벌법, 2024.11 개정 강화"},
+      {l:"성매매 알선·강요", p:[{n:"파면",v:70},{n:"해임",v:25},{n:"강등",v:5},{n:"정직",v:0},{n:"감봉",v:0},{n:"견책",v:0}], b:"성매매처벌법 제18조, 필요적 중징계"}
+    ]},
+    {id:"근무태만", kw:["근무태만","근무지이탈","무단이탈","이탈","직무유기","무단결근","태만"], subs:[
+      {l:"근무지 이탈 (1회)",           p:[{n:"파면",v:0},{n:"해임",v:0},{n:"강등",v:0},{n:"정직",v:10},{n:"감봉",v:40},{n:"견책",v:50}], b:"국가공무원법 제57조"},
+      {l:"근무지 이탈 (반복)",          p:[{n:"파면",v:0},{n:"해임",v:0},{n:"강등",v:10},{n:"정직",v:30},{n:"감봉",v:45},{n:"견책",v:15}], b:"국가공무원법 제57조"},
+      {l:"직무유기 (중요사건 방치)",    p:[{n:"파면",v:5},{n:"해임",v:20},{n:"강등",v:35},{n:"정직",v:30},{n:"감봉",v:10},{n:"견책",v:0}], b:"국가공무원법 제56조"}
+    ]},
+    {id:"정치적중립위반", kw:["정치","선거","정치활동","선거운동","정당","특정정당","선거개입","정치적중립"], subs:[
+      {l:"선거운동·특정 후보 지지 표명", p:[{n:"파면",v:5},{n:"해임",v:20},{n:"강등",v:30},{n:"정직",v:30},{n:"감봉",v:15},{n:"견책",v:0}], b:"국가공무원법 제65조, 공직선거법"},
+      {l:"SNS·온라인 정치적 의견 표명", p:[{n:"파면",v:0},{n:"해임",v:5},{n:"강등",v:15},{n:"정직",v:35},{n:"감봉",v:35},{n:"견책",v:10}], b:"국가공무원법 제65조"},
+      {l:"직권을 이용한 선거개입",      p:[{n:"파면",v:25},{n:"해임",v:45},{n:"강등",v:20},{n:"정직",v:10},{n:"감봉",v:0},{n:"견책",v:0}], b:"공직선거법 제85조"},
+      {l:"정당 가입·정치자금 기부",     p:[{n:"파면",v:0},{n:"해임",v:10},{n:"강등",v:25},{n:"정직",v:40},{n:"감봉",v:20},{n:"견책",v:5}], b:"국가공무원법 제65조, 정치자금법"}
+    ]},
+    {id:"스토킹", kw:["스토킹","스토커","연락강요","집착","따라다니"], subs:[
+      {l:"스토킹 행위", p:[{n:"파면",v:20},{n:"해임",v:45},{n:"강등",v:25},{n:"정직",v:10},{n:"감봉",v:0},{n:"견책",v:0}], b:"2024.11 개정 신설"}
+    ]}
+  ],
+  cases: [
+    {c:"음주운전",          t:"해임→정직3월", d:"혈중알코올 0.11%, 초범·인피사고 없음, 반성 참작 소청 감경"},
+    {c:"음주운전",          t:"해임 유지",    d:"혈중알코올 0.09%, 교통사고 전력으로 원처분 유지"},
+    {c:"음주운전",          t:"파면 유지",    d:"음주운전 2회(0.08%, 0.15%), 의무위반 중첩 파면 확정"},
+    {c:"음주운전",          t:"강등→감봉",   d:"0.04%, 초범·장기복무·우수성과 참작 소청 감경"},
+    {c:"갑질",             t:"강등→감봉",   d:"후배에게 반복 폭언·인격모독, 피해자 처벌불원으로 감경"},
+    {c:"갑질",             t:"정직3월 유지", d:"부하직원에게 반복 부당업무 지시, 음식 심부름·청소 강요"},
+    {c:"갑질",             t:"해임 유지",    d:"신체적 위협 포함 지속 괴롭힘, 피해자 병가 유발, 2차 가해"},
+    {c:"갑질",             t:"감봉→견책",   d:"1회성 폭언, 즉각 사과·피해자 합의 소청 감경"},
+    {c:"성비위",           t:"파면 유지",    d:"민원인 강제추행, 직위 이용 범행, 피해자 다수"},
+    {c:"성비위",           t:"해임 유지",    d:"부하직원 성희롱 반복, 피해자 2명 이상"},
+    {c:"성비위",           t:"파면 유지",    d:"화장실 불법촬영, 형사처벌 병행"},
+    {c:"독직폭행",         t:"파면 유지",    d:"피의자 조사 중 주먹으로 1회 구타, 독직폭행죄 인정"},
+    {c:"독직폭행",         t:"해임 유지",    d:"체포 후 이동 중 피체포자 폭행, 상해 없으나 가혹행위 인정"},
+    {c:"독직폭행",         t:"해임→강등",   d:"조사 중 협박성 발언·책상 내리치기, 소청에서 감경"},
+    {c:"폭행",             t:"해임→강등",   d:"동료와 다툼 중 폭행, 초범·반성 소청 감경"},
+    {c:"폭행",             t:"감봉 유지",    d:"근무 외 음주 후 시비 중 폭행, 품위유지위반"},
+    {c:"금품수수",         t:"해임 유지",    d:"단속 무마 청탁 50만원 수수, 직무관련성 인정"},
+    {c:"금품수수",         t:"파면 유지",    d:"사건 청탁 200만원 수수"},
+    {c:"개인정보침해",     t:"강등 유지",    d:"지인 차량 번호조회 10회 남용"},
+    {c:"개인정보침해",     t:"해임 유지",    d:"수사정보 용의자 측 유출, 형사처벌 병행"},
+    {c:"마약",             t:"파면 유지",    d:"대마 투약 2회, 형사처벌 확정 후 파면"},
+    {c:"도박",             t:"강등→감봉",   d:"사설 온라인 도박 6개월, 손실 300만원, 소청 감경"},
+    {c:"성매매",           t:"해임 유지",    d:"성매매업소 이용 적발, 형사처벌 병행"},
+    {c:"근무태만",         t:"정직→감봉",   d:"야간근무 중 2시간 이탈, 초범·업무공백 없음 소청 감경"},
+    {c:"정치적중립위반",   t:"정직3월 유지", d:"SNS에 특정 정당 지지 게시물 다수 게시"},
+    {c:"스토킹",           t:"파면 유지",    d:"전 연인 주거지 반복 접근·문자, 스토킹처벌법 위반"}
+  ]
+};
+
+function calcLoss(pun, rank) {
+  var s = SAL[rank], rows = [], tot = 0;
+  if (pun === "파면") {
+    var r1 = Math.round(s.base * 20 * 0.39 * 0.5);
+    var r2 = s.pen * 0.5 * 12 * 20;
+    var r3 = s.ann * 5;
+    rows.push({l:"퇴직수당 50% 감액", v:r1});
+    rows.push({l:"연금 50% 감액 x 20년", v:r2});
+    rows.push({l:"재임용불가 5년 소득", v:r3});
+    tot = r1 + r2 + r3;
+    return {rows:rows, tot:tot, note:"퇴직수당 50% 감액, 연금 50% 감액, 5년간 공직 재임용 불가 - 공무원연금법 제65조"};
+  }
+  if (pun === "해임") {
+    var r1 = Math.round(s.base * 20 * 0.39 * 0.25);
+    var r3 = s.ann * 3;
+    rows.push({l:"퇴직수당 25% 감액(특정사유)", v:r1});
+    rows.push({l:"연금 감액 없음", v:0, z:1});
+    rows.push({l:"재임용불가 3년 소득", v:r3});
+    tot = r1 + r3;
+    return {rows:rows, tot:tot, note:"일반 해임은 연금 감액 없음. 금품수수 등 특정사유 시 퇴직급여 25% 감액"};
+  }
+  if (pun === "강등") {
+    var r1 = s.mo * 3;
+    var nr = NR[rank];
+    var r2 = nr ? (SAL[nr].mo - s.mo) * 12 * 5 : 0;
+    var r3 = Math.round(s.mo * 0.05 * 24);
+    rows.push({l:"직무정지 3개월 급여", v:r1});
+    rows.push({l:"1계급 강등 급여차 x 5년", v:r2});
+    rows.push({l:"승진제한 24개월 기회손실", v:r3});
+    tot = r1 + r2 + r3;
+    return {rows:rows, tot:tot, note:"1계급 강등 + 3개월 직무정지 + 승진제한 18개월+6개월"};
+  }
+  if (pun === "정직") {
+    var r1 = s.mo * 2;
+    var r2 = Math.round(s.mo * 0.05 * 24);
+    rows.push({l:"정직 2개월 급여 전액", v:r1});
+    rows.push({l:"승진제한 24개월 기회손실", v:r2});
+    tot = r1 + r2;
+    return {rows:rows, tot:tot, note:"정직 1~3개월 급여 전액 삭감 + 승진제한 18개월+6개월"};
+  }
+  if (pun === "감봉") {
+    var r1 = Math.round(s.mo / 3 * 2);
+    var r2 = Math.round(s.mo * 0.05 * 18);
+    rows.push({l:"감봉 2개월 급여 1/3", v:r1});
+    rows.push({l:"승진제한 18개월 기회손실", v:r2});
+    tot = r1 + r2;
+    return {rows:rows, tot:tot, note:"감봉 1~3개월 급여 1/3 삭감 + 승진제한 12개월+6개월"};
+  }
+  var r1 = Math.round(s.mo * 0.05 * 12);
+  rows.push({l:"급여 감액 없음", v:0, z:1});
+  rows.push({l:"승진제한 12개월 기회손실", v:r1});
+  tot = r1;
+  return {rows:rows, tot:tot, note:"직접 급여 손실 없음 - 승진제한 6개월+6개월"};
+}
+
+var M = document.getElementById("msgs");
+var I = document.getElementById("inp");
+var AV_SRC = document.getElementById("av").src;
+var pend = null;
+document.getElementById("its").textContent = now();
+
+function now() {
+  var d = new Date();
+  return ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
+}
+function scr() {
+  setTimeout(function(){
+    M.scrollTop = M.scrollHeight;
+    requestAnimationFrame(function(){ M.scrollTop = M.scrollHeight; });
+  }, 60);
+}
+function fmt(n) { return Math.round(n).toLocaleString("ko-KR"); }
+function mkAv() { return '<div class="bav"><img src="' + AV_SRC + '" alt=""></div>'; }
+
+function addUser(t) {
+  var r = document.createElement("div"); r.className = "mr u";
+  r.innerHTML = '<div class="bub">' + t + '<div class="ts">' + now() + '</div></div>';
+  M.appendChild(r); scr();
+}
+function addTyping() {
+  var r = document.createElement("div"); r.className = "mr b"; r.id = "tr";
+  r.innerHTML = mkAv() + '<div class="bub"><div class="typing"><span></span><span></span><span></span></div></div>';
+  M.appendChild(r); scr();
+}
+function rmTyping() { var e = document.getElementById("tr"); if (e) e.remove(); }
+function addBot(h) {
+  var r = document.createElement("div"); r.className = "mr b";
+  r.innerHTML = mkAv() + '<div class="bub">' + h + '<div class="ts">' + now() + '</div></div>';
+  M.appendChild(r); scr();
+}
+
+function matchType(text) {
+  var t = text.toLowerCase().replace(/\s/g, "");
+  var best = null, bs = 0;
+  for (var i = 0; i < DB.types.length; i++) {
+    var tp = DB.types[i], sc = 0;
+    for (var j = 0; j < tp.kw.length; j++) {
+      var k = tp.kw[j].replace(/\s/g, "");
+      if (t.indexOf(k) >= 0) sc += k.length;
+    }
+    if (sc > bs) { bs = sc; best = tp; }
+  }
+  return bs > 0 ? best : null;
+}
+
+window.selSub = function(tid, idx) {
+  var tp = null;
+  for (var i = 0; i < DB.types.length; i++) { if (DB.types[i].id === tid) { tp = DB.types[i]; break; } }
+  if (!tp) return;
+  addUser(tp.subs[idx].l);
+  pend = {tp:tp, idx:idx};
+  askRank();
+};
+window.selRank = function(rank) {
+  if (!pend) return;
+  addUser(rank);
+  addTyping();
+  var p = pend; pend = null;
+  setTimeout(function(){ rmTyping(); renderResult(p.tp, p.tp.subs[p.idx], rank); }, 600);
+};
+
+function askRank() {
+  var ranks = ["순경","경장","경사","경위","경감","경정","총경"];
+  var h = '계급을 선택해주세요.<br><span style="font-size:11px;color:#8a909d">급여·연금·퇴직금 계산에 사용됩니다</span><div class="rank-wrap">';
+  for (var i = 0; i < ranks.length; i++) {
+    h += '<button class="rank-btn" onclick="selRank(\'' + ranks[i] + '\')">' + ranks[i] + '</button>';
+  }
+  h += '</div>';
+  addBot(h);
+}
+
+function renderResult(tp, sub, rank) {
+  var ps = sub.p, top = ps[0];
+  for (var i = 1; i < ps.length; i++) { if (ps[i].v > top.v) top = ps[i]; }
+  var loss = calcLoss(top.n, rank);
+  var cases = DB.cases.filter(function(c){ return c.c === tp.id; }).slice(0, 3);
+
+  var gauges = "";
+  for (var i = 0; i < ps.length; i++) {
+    if (ps[i].v === 0) continue;
+    var cl = ps[i].v >= 60 ? "h" : ps[i].v >= 30 ? "m" : "l";
+    gauges += '<div class="gi"><span class="gl">' + ps[i].n + '</span><div class="gb"><div class="gf ' + cl + '" style="width:0" data-p="' + ps[i].v + '"></div></div><span class="gp">' + ps[i].v + '%</span></div>';
+  }
+  var casesH = "";
+  for (var i = 0; i < cases.length; i++) {
+    casesH += '<div class="cb"><b>[' + cases[i].t + ']</b> ' + cases[i].d + '</div>';
+  }
+  var lossRows = "";
+  for (var i = 0; i < loss.rows.length; i++) {
+    var row = loss.rows[i];
+    lossRows += '<div class="lrow"><span class="llabel">' + row.l + '</span><span class="lval' + (row.z ? ' z' : '') + '">' + (row.z ? '해당없음' : '약 ' + fmt(row.v) + '원') + '</span></div>';
+  }
+  var h = '<b>[' + rank + '] ' + tp.id + ' - ' + sub.l + '</b>' +
+    '<div class="rc">' +
+    '<div class="rs"><div class="rl">징계처분 예측</div><div class="gr">' + gauges + '</div></div>' +
+    (casesH ? '<div class="rs"><div class="rl">유사 사례</div>' + casesH + '</div>' : '') +
+    '<div class="rs"><div class="rl">예상 금전 손해 (' + top.n + ' 기준)</div>' +
+    '<div class="lb"><div class="la">약 ' + fmt(loss.tot) + '원</div>' + lossRows +
+    '<div class="lnote">' + loss.note + '</div></div></div>' +
+    '<div style="font-size:11px;color:#8a909d;margin-top:4px">근거: ' + sub.b + '</div>' +
+    '</div>';
+  addBot(h);
+  setTimeout(function(){
+    var fs = document.querySelectorAll(".gf[data-p]");
+    for (var i = 0; i < fs.length; i++) { fs[i].style.width = fs[i].getAttribute("data-p") + "%"; fs[i].removeAttribute("data-p"); }
+  }, 100);
+}
+
+function analyze(text) {
+  var tp = matchType(text);
+  if (!tp) {
+    addBot('입력하신 내용에서 비위 유형을 파악하지 못했습니다.<br><span style="font-size:12px;color:#8a909d">음주운전, 갑질, 독직폭행, 성희롱, 금품수수, 마약 등으로 입력해주세요.</span>');
+    return;
+  }
+  if (tp.subs.length === 1) {
+    pend = {tp:tp, idx:0}; askRank();
+  } else {
+    var h = '세부 유형을 선택해주세요.<div class="sub-wrap">';
+    for (var i = 0; i < tp.subs.length; i++) {
+      h += '<button class="sub-btn" onclick="selSub(\'' + tp.id + '\',' + i + ')">' + tp.subs[i].l + '</button>';
+    }
+    h += '</div>';
+    addBot(h);
+  }
+}
+function send() {
+  var t = I.value.trim(); if (!t) return;
+  I.value = ""; addUser(t); analyze(t);
+}
+function sq(t) { I.value = t; send(); }
+I.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); send(); }
+});
+
+</script>
+</body>
+</html>
